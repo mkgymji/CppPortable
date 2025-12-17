@@ -1,0 +1,15 @@
+{
+    // CMake generator
+    "cmake.generator": "MinGW Makefiles",
+    // CMake Tools: default build folder
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+
+    // Automatické konfigurace CMake při otevření projektu
+    "cmake.configureOnOpen": true,
+
+    // Zakázání varování o "nikdy nespuštěno"
+    "cmake.showOptions": false,
+
+    // Terminál
+    "terminal.integrated.defaultProfile.windows": "PowerShell"
+}

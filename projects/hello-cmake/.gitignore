@@ -1,0 +1,66 @@
+# ---------------------------------------
+# CMake build folders
+# ---------------------------------------
+/build/
+/build-*/
+/out/
+/bin/
+/lib/
+
+# VS Code settings (ponecháme jen config projektu)
+/.vscode/ipch/
+/.vscode/launch.json
+/.vscode/tasks.json
+
+# CMake Tools internal folder
+/.cmake/
+
+# ---------------------------------------
+# Windows / system garbage
+# ---------------------------------------
+Thumbs.db
+Desktop.ini
+
+# ---------------------------------------
+# Compiled binaries & objects
+# ---------------------------------------
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# ---------------------------------------
+# CMake files
+# ---------------------------------------
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# ---------------------------------------
+# Logs, dumps
+# ---------------------------------------
+*.log
+
+# ---------------------------------------
+# Temporary editor files
+# ---------------------------------------
+*~
+*.swp
+*.swo
+*.tmp
+
+# ---------------------------------------
+# MinGW / GCC artefacts
+# ---------------------------------------
+*.stackdump
+*.gcda
+*.gcno
+*.gch
