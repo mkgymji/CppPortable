@@ -1,0 +1,9 @@
+# Build outputs
+build*/
+build/
+
+# VS Code (optional)
+.vscode/settings.json
+
+# Compilation database
+compile_commands.json
