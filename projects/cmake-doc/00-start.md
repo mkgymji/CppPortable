@@ -20,9 +20,11 @@ V tomto kroku:
 - Visual Studio Code
 - v terminálu fungují příkazy:
 
+```
 g++ --version  
 cmake --version  
 ninja --version  
+```
 
 ---
 
@@ -44,7 +46,7 @@ CMake je meta-nástroj: negeneruje program, ale způsob, jak se program přelož
 
 ## Mentální model (zapamatuj si)
 
-CMakeLists.txt  
+`CMakeLists.txt`  
 → cmake (konfigurace)  
 → build systém (Ninja / Make)  
 → kompilátor  
@@ -60,13 +62,13 @@ Pokud už máš zkušenost s Makefile, je důležité si hned na začátku ujasn
 
 Makefile:
 - přímo popisuje, jak se program překládá
-- je konkrétní pro daný nástroj a prostředí
-- příkaz make znamená rovnou build
+- binárka obvykle vzniká v kořenovém adresáři projektu
+- program se často spouští z téhož adresáře, kde leží vstupní soubory
 
 CMake:
 - program nepřekládá přímo
 - popisuje projekt nezávisle na nástroji
-- z tohoto popisu teprve vytvoří Makefile, Ninja build nebo projekt pro IDE
+- binárka typicky vzniká v adresáři build/
 
 Didaktické věty:
 - Makefile je recept. CMake je kuchařka, která recept teprve napíše.
@@ -75,11 +77,13 @@ Didaktické věty:
 
 ---
 
-## Struktura projektu
 
+## Struktura projektu
+```txt
 hello-cmake  
 ├── CMakeLists.txt  
 └── main.cpp  
+```
 
 Didaktická věta:
 Zdrojový adresář je svatý. CMake do něj nikdy nesmí zapisovat.
@@ -88,6 +92,7 @@ Zdrojový adresář je svatý. CMake do něj nikdy nesmí zapisovat.
 
 ## Soubor main.cpp
 
+```cpp
 #include <iostream>
 
 int main()
@@ -95,16 +100,19 @@ int main()
     std::cout << "Hello CMake!" << std::endl;
     return 0;
 }
+```
 
 ---
 
 ## Soubor CMakeLists.txt
 
+```cmake
 cmake_minimum_required(VERSION 3.16)
 
 project(hello_cmake LANGUAGES CXX)
 
 add_executable(hello main.cpp)
+```
 
 Didaktická věta:
 V moderním CMake se všechno vztahuje ke konkrétnímu cíli (target).
@@ -113,7 +121,9 @@ V moderním CMake se všechno vztahuje ke konkrétnímu cíli (target).
 
 ## Konfigurace projektu (první krok)
 
+```bash
 cmake -S . -B build -G Ninja
+```
 
 Tento krok:
 - čte CMakeLists.txt
@@ -127,7 +137,9 @@ Změnil jsem CMakeLists.txt → musím znovu spustit cmake.
 
 ## Překlad projektu (druhý krok)
 
+```
 cmake --build build
+```
 
 Didaktická věta:
 cmake --build už jen překládá, konfiguraci neřeší.
@@ -137,10 +149,14 @@ cmake --build už jen překládá, konfiguraci neřeší.
 ## Spuštění programu
 
 Windows:
+```
 build\hello.exe
+```
 
 Linux / macOS:
+```
 ./build/hello
+```
 
 ---
 
@@ -155,13 +171,68 @@ Když si nejsi jistý, smaž celý adresář build a začni znovu.
 
 ---
 
+### Důležitý rozdíl: odkud program spouštíš
+
+Častý scénář s Makefile:
+
+```
+projekt/  
+├── bludiste.exe  
+├── mapa1.txt  
+└── mapa2.txt  
+```
+
+Spuštění:
+
+```
+bludiste.exe mapa1.txt
+```
+
+Program najde soubor, protože:
+- aktuální adresář = kořen projektu
+- relativní cesty se vztahují k tomuto adresáři
+
+Typický scénář s CMake:
+
+```
+projekt/  
+├── mapa1.txt  
+├── mapa2.txt  
+└── build/  
+    └── bludiste.exe  
+```
+
+Pokud spustíš:
+
+```
+build/bludiste.exe mapa1.txt
+```
+
+program soubor nenajde, protože:
+- relativní cesta se vyhodnocuje vůči aktuálnímu adresáři
+
+Didaktická věta:
+Program nehledá soubory tam, kde leží binárka, ale tam, odkud byl spuštěn.
+
+### Doporučený postup (pro začátek)
+
+Spouštěj program z kořene projektu:
+```
+build\bludiste.exe mapa1.txt
+```
+
+Didaktická věta:
+CMake nezměnil práci se soubory – změnil jen místo, kde leží spustitelný program.
+
+---
+
 ## Shrnutí kroku
 
 - víš, k čemu CMake slouží
 - rozumíš rozdílu mezi konfigurací a buildem
-- znáš základní workflow práce s CMake
 - chápeš rozdíl mezi Makefile a CMake
-- víš, čemu se vyhnout, aby ses zbytečně nezasekl
+- víš, odkud program hledá vstupní soubory
+- znáš základní workflow práce s CMake
 
 Další krok:
 rozdělíme program do více zdrojových souborů.

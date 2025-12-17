@@ -15,9 +15,11 @@ Navazujeme přímo na Krok 0.
 
 Projekt z předchozího kroku vypadal takto:
 
+```txt
 hello-cmake  
 ├── CMakeLists.txt  
 └── main.cpp  
+```
 
 Program byl malý a celý v jednom souboru.
 
@@ -30,11 +32,13 @@ Jakmile projekt roste, jeden soubor přestává stačit.
 
 Program rozdělíme do více souborů:
 
+```
 hello-cmake  
 ├── CMakeLists.txt  
 ├── main.cpp  
 ├── greet.cpp  
 └── greet.h  
+```
 
 ---
 
@@ -42,9 +46,11 @@ hello-cmake
 
 ### Soubor `greet.h`
 
+```cpp
 #pragma once
 
 void greet();
+```
 
 Didaktická věta:
 Hlavičkový soubor říká *co existuje*, ne *jak to funguje*.
@@ -55,6 +61,7 @@ Hlavičkový soubor říká *co existuje*, ne *jak to funguje*.
 
 ### Soubor `greet.cpp`
 
+```cpp
 #include <iostream>
 #include "greet.h"
 
@@ -62,6 +69,7 @@ void greet()
 {
     std::cout << "Hello from another source file!" << std::endl;
 }
+```
 
 ---
 
@@ -69,6 +77,7 @@ void greet()
 
 ### Soubor `main.cpp`
 
+```cpp
 #include "greet.h"
 
 int main()
@@ -76,6 +85,7 @@ int main()
     greet();
     return 0;
 }
+```
 
 ---
 
@@ -83,7 +93,9 @@ int main()
 
 Pokud teď pouze spustíš:
 
+```bash
 cmake --build build
+```
 
 pravděpodobně:
 - překlad selže
@@ -101,14 +113,18 @@ CMake nic nehádá. Všechno mu musíš říct.
 
 ### Původní verze
 
+```cmake
 add_executable(hello main.cpp)
+```
 
 ### Nová verze
 
+```cmake
 add_executable(hello
     main.cpp
     greet.cpp
 )
+```
 
 Tím CMake výslovně říkáme, které soubory patří do cíle `hello`.
 
@@ -121,7 +137,9 @@ V moderním CMake se zdrojové soubory vážou ke konkrétnímu cíli.
 
 Po změně CMakeLists.txt je nutné znovu spustit:
 
+```bash
 cmake -S . -B build -G Ninja
+```
 
 Didaktická věta:
 Změnil jsem CMakeLists.txt → znovu spustím cmake.
@@ -130,15 +148,21 @@ Změnil jsem CMakeLists.txt → znovu spustím cmake.
 
 ## Překlad a spuštění
 
+```bash
 cmake --build build
+```
 
 Spuštění programu:
 
 Windows:
+```
 build\hello.exe
+```
 
 Linux / macOS:
+```
 ./build/hello
+```
 
 ---
 
