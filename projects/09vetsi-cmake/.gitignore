@@ -1,4 +1,4 @@
-# Build outputs
+# Build outputs such as build-release and build-debug
 build*/
 build/
 
