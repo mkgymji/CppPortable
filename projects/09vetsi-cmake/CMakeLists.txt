@@ -11,5 +11,5 @@ add_executable(app
 )
 
 target_link_libraries(app
-    PRIVATE math io clib
+    PRIVATE mymath io clib
 )

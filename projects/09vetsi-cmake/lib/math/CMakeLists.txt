@@ -1,8 +1,8 @@
-add_library(math
-    src/math.cpp
+add_library(mymath
+    src/mymath.cpp
 )
 
-target_include_directories(math
+target_include_directories(mymath
     PUBLIC
         include
 )

@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 
-#include "math.h"
+#include "mymath.h"
 #include "io.h"
 
 int main(int argc, char** argv)
