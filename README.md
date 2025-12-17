@@ -35,6 +35,8 @@ CppPortable/
 - Oficiální zdroj:
   https://code.visualstudio.com/
 
+(aktuálně: `VSCode-win32-x64-1.107.0.zip`)
+
 Visual Studio Code je použit bez instalace – je pouze rozbalený
 do složky `vscode/`.
 
@@ -47,6 +49,8 @@ do složky `vscode/`.
 - Licence: GNU GPL
 - Oficiální buildy:
   https://winlibs.com/
+
+aktuálně: `winlibs-x86_64-posix-seh-gcc-14.2.0-mingw-w64ucrt-12.0.0-r3.zip`
 
 Obsahuje:
 - gcc, g++ – kompilátor
@@ -65,6 +69,8 @@ Umístění:
 - Oficiální zdroj:
   https://cmake.org/
 
+aktuálně: `cmake-4.2.0-windows-x86_64.zip`
+
 Použita je ZIP verze pro Windows, bez instalace.
 Spustitelný soubor:
 `cmake/bin/cmake.exe`
@@ -77,6 +83,8 @@ Spustitelný soubor:
 - Licence: Apache 2.0
 - Oficiální zdroj:
   https://github.com/ninja-build/ninja
+
+aktuálně: `ninja-win.zip`
 
 Použit je jediný soubor:
 `ninja/ninja.exe`
