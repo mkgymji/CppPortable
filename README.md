@@ -17,7 +17,8 @@ CppPortable/
 ├── cmake/       – CMake (build systém)
 ├── compiler/    – C/C++ kompilátor (GCC / MinGW-w64)
 ├── ninja/       – Ninja (build backend)
-├── projects/hello-cmake/ – testovací projekt 
+├── projects/    – testovací projekty 
+├── projects/cmake-doc/  – MarkDown kurz CMake
 ├── vscode/      – editor (Visual Studio Code)
 ├── start_dev.bat
 └── INSTALL.md

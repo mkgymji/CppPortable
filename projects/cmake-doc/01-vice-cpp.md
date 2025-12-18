@@ -138,7 +138,7 @@ V moderním CMake se zdrojové soubory vážou ke konkrétnímu cíli.
 Po změně CMakeLists.txt je nutné znovu spustit:
 
 ```bash
-cmake -S . -B build -G Ninja
+cmake -S . -B build 
 ```
 
 Didaktická věta:
